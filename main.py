@@ -9,6 +9,10 @@ import os
 ENTRY = "Adulthood is a subscription you never signed up for: the free trial ends at eighteen, and the bills arrive monthly forever."
 
 def main():
+    # The gate: 1-160 characters, at most 25 words, one line.
+    assert 1 <= len(ENTRY) <= 160, "entry must be 1-160 characters"
+    assert len(ENTRY.split()) <= 25, "entry must be at most 25 words"
+    assert "\n" not in ENTRY, "entry must be a single line"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(ENTRY)
